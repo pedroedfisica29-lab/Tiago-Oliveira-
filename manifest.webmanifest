@@ -1,0 +1,11 @@
+{
+  "name": "Tiago Oliveira - Preparação Física",
+  "short_name": "Tiago Oliveira",
+  "description": "Plano semanal de preparação física para futebol.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f7",
+  "theme_color": "#142d43",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142d43">
+<meta name="description" content="Plano de preparação física de Tiago Oliveira, atacante de futebol.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tiago Oliveira | Preparação Física</title>
+<style>
+:root{--navy:#142d43;--blue:#1e4968;--bg:#f2f5f7;--card:#fff;--text:#18232d;--muted:#62717d;--line:#e2e8ed;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:28px 18px 24px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 14px 28px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:700;color:#b9d3e4}
+h1{font-size:28px;margin:7px 0 4px}header p{margin:0;color:#d8e5f0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffff18;border:1px solid #ffffff28;border-radius:13px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#d8e5f0}
+main{padding-top:18px}.section-title{font-size:18px;margin:20px 2px 10px}.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}.dayhead{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;gap:12px}.dayhead h3{margin:0;font-size:16px}.tag{font-size:11px;font-weight:700;background:#e9f1f6;color:var(--blue);padding:5px 8px;border-radius:20px}.daybody{padding:0 15px 14px;color:#43515c;font-size:14px}.daybody ul{margin:0;padding-left:19px}.daybody li{margin:7px 0}.check{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);margin:0}.progress{height:8px;background:#e2e8ed;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--green);width:0;transition:width .2s}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:14px}.panel p{font-size:14px;color:var(--muted);line-height:1.5;margin:7px 0}.notice{border-left:4px solid #d69a31;background:#fff8e9;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}.btn{border:0;background:var(--navy);color:#fff;padding:12px 16px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:#e8eef2;color:var(--navy)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">PROGRAMA DE DESEMPENHO</div>
+<h1>TIAGO OLIVEIRA</h1><p>Preparação física • Futebol • Atacante</p>
+<div class="stats">
+<div class="stat"><b>31</b><span>ANOS</span></div>
+<div class="stat"><b>73 kg</b><span>PESO</span></div>
+<div class="stat"><b>1,80 m</b><span>ALTURA</span></div>
+</div></div></header>
+<main class="wrap">
+<h2 class="section-title">Plano semanal</h2>
+<p style="color:var(--muted);font-size:13px;margin:0 2px 12px">Marque cada sessão quando concluir. O progresso fica salvo neste aparelho.</p>
+<div id="progressText" style="font-size:13px;font-weight:700">0 de 7 sessões concluídas</div>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div id="days"></div>
+<section class="panel">
+<h2 class="section-title" style="margin:0 0 8px">Orientações</h2>
+<p>Faça aquecimento antes das sessões e respeite os intervalos de recuperação. Aumente cargas, volume e velocidade de forma gradual, com acompanhamento do personal trainer.</p>
+<div class="notice"><b>Atenção aos joelhos:</b> como há relato de desconforto leve, adapte ou interrompa os exercícios que provoquem dor. Evite inicialmente saltos intensos, tiros máximos e mudanças bruscas de direção até que o personal ajuste a progressão.</div>
+</section>
+<section class="panel">
+<h2 class="section-title" style="margin:0 0 8px">Registro de treino</h2>
+<p>Use este espaço para anotar cargas, tempos e observações da sessão.</p>
+<textarea id="notes" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:14px system-ui" placeholder="Ex.: Leg press 3x10 — carga ..."></textarea>
+<div class="actions"><button class="btn" id="saveNotes">Salvar anotações</button><button class="btn secondary" id="reset">Zerar progresso</button></div>
+<div id="saved" aria-live="polite" style="font-size:12px;color:var(--green);margin-top:8px"></div>
+</section>
+<footer>Plano inicial sujeito à avaliação e progressão pelo personal trainer.</footer>
+</main>
+<script>
+const plan=[
+["Segunda-feira","Academia • Força inferior e core",["Aquecimento geral: 8–10 min","Agachamento até amplitude confortável: 3×8","Levantamento terra romeno: 3×10","Mesa flexora: 3×10–12","Ponte de glúteos: 3×12","Prancha: 3×30 s"],"Força"],
+["Terça-feira","Campo • Aceleração progressiva",["Aquecimento dinâmico: 10 min","Técnica de corrida: 3×20 m","Acelerações submáximas: 5×10–15 m, com recuperação completa","Condução leve de bola: 8 min","Desaceleração controlada: 3 repetições"],"Velocidade"],
+["Quarta-feira","Academia • Superiores e estabilidade",["Supino: 3×8–10","Remada: 3×10","Desenvolvimento com halteres: 3×10","Puxada frontal: 3×10","Panturrilha: 3×12, se confortável","Prancha lateral: 3×20–30 s por lado"],"Estabilidade"],
+["Quinta-feira","Campo • Resistência",["Aquecimento: 10 min","Corrida contínua leve a moderada: 15–20 min","Caminhada: 3 min","Mobilidade e alongamentos leves: 5 min"],"Resistência"],
+["Sexta-feira","Academia • Potência controlada e força geral",["Aquecimento: 8–10 min","Leg press com carga moderada: 3×8","Step-up baixo e controlado: 2×8 por perna, se sem dor","Supino com halteres: 3×8","Remada baixa: 3×10","Pallof press: 3×10 por lado"],"Potência"],
+["Sábado","Recuperação / atividade técnica leve",["Caminhada leve ou bicicleta: 15–20 min","Domínio e passe leve com bola: 10–15 min","Mobilidade confortável: 5 min"],"Recuperação"],
+["Domingo","Descanso",["Descanso e recuperação para a próxima semana."],"Descanso"]
+];
+const root=document.getElementById("days");
+plan.forEach((d,i)=>{
+ const el=document.createElement("section");el.className="day";
+ el.innerHTML=`<div class="dayhead"><h3>${d[0]}</h3><span class="tag">${d[3]}</span></div><div class="daybody"><b>${d[1]}</b><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul><label class="check"><input type="checkbox" data-day="${i}"><span>Marcar sessão como concluída</span></label></div>`;
+ root.appendChild(el);
+});
+const boxes=[...document.querySelectorAll('input[data-day]')];
+function update(){let n=boxes.filter(x=>x.checked).length;document.getElementById("progressText").textContent=`${n} de 7 sessões concluídas`;document.getElementById("progressBar").style.width=(n/7*100)+"%";localStorage.setItem("tiago_done",JSON.stringify(boxes.map(x=>x.checked)));}
+try{const saved=JSON.parse(localStorage.getItem("tiago_done")||"[]");boxes.forEach((x,i)=>x.checked=!!saved[i]);}catch(e){}
+boxes.forEach(x=>x.addEventListener("change",update));update();
+document.getElementById("notes").value=localStorage.getItem("tiago_notes")||"";
+document.getElementById("saveNotes").onclick=()=>{localStorage.setItem("tiago_notes",document.getElementById("notes").value);document.getElementById("saved").textContent="Anotações salvas neste aparelho.";};
+document.getElementById("reset").onclick=()=>{if(confirm("Deseja zerar as sessões concluídas?")){boxes.forEach(x=>x.checked=false);update();}};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>
